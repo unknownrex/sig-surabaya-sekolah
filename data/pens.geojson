@@ -2,6 +2,6 @@
 "type": "FeatureCollection",
 "xy_coordinate_resolution": 1e-05,
 "features": [
-{"type":"Feature","properties":{"nama":"PENS - Politeknik Elektronika Negeri Surabaya","keterangan":"Pusat studi kasus; gerbang utama Jl. Raya ITS"},"geometry":{"type":"Point","coordinates":[112.79529,-7.28195]}}
+{"type":"Feature","properties":{"nama":"PENS - Politeknik Elektronika Negeri Surabaya","keterangan":"Pusat studi kasus; titik acuan di dalam kampus, 15 m dari Gedung D3"},"geometry":{"type":"Point","coordinates":[112.79382,-7.2761]}}
 ]
 }
