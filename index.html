@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="id" data-type="software" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peta Sekolah Surabaya: daya tampung dan aksesibilitas sekolah negeri</title>
+<meta name="description" content="Peta interaktif kesenjangan daya tampung dan aksesibilitas sekolah negeri per kelurahan di Kota Surabaya, diukur dari jaringan pejalan kaki.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Peta Sekolah Surabaya: daya tampung dan aksesibilitas sekolah negeri">
+<meta property="og:description" content="346 sekolah negeri, 153 kelurahan, dan jarak jalan kaki yang memisahkan anak dari kursi sekolah.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root {
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+  --ink: var(--p-ink); --muted: var(--p-muted); --line: color-mix(in oklab, var(--p-ink) 14%, transparent);
+  --card: var(--p-surface); --surface: var(--p-surface); --bg: var(--p-bg);
+  --accent: var(--p-accent); --accent-ink: var(--p-accent-ink);
+  --action: var(--p-action); --action-ink: var(--p-action-ink);
+  --ground-bg: #0e131e; --ground-surface: #161c28; --ground-ink: #e9edf3; --ground-muted: #8891a1; --ground-accent: #5ab9fc;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<style>
+/* the hero window is a live map: the frame cuts it at the right and bottom like the dealt collage */
+.hero__art { background: #0e131e; border: 1px solid var(--line); }
+.hero__art > .ly-piece--main { bottom: calc(-1 * var(--ly-cut)); display: flex; }
+.hero__art .d-win { position: relative; isolation: isolate; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.hero__art .d-win__body { flex: 1; min-height: 0; display: block; position: relative; padding: 0; }
+#hero-map { position: absolute; inset: 0; background: #eef1f4; }
+.hero__art > .ly-piece--note { left: calc(var(--s-8) + 12px); bottom: var(--s-6); width: 300px; z-index: 3; }
+@media (max-width: 1023px) { .hero__art > .ly-piece--note { width: 270px; } }
+@media (max-width: 639px) { #hero-map { min-height: 210px; } }
+.d-win { background: #12161f; color: #e9edf3; border-radius: 12px; overflow: hidden; font: 400 14px/1.4 var(--font-text); box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
+.d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .08); font-size: 13px; color: #9aa0a6; }
+.d-win__dots { display: flex; gap: 6px; } .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #3a3e43; }
+.d-card { background: #ffffff; color: #16181a; border-radius: 12px; padding: 14px 16px; font: 400 14px/1.4 var(--font-text); text-align: left; box-shadow: 0 18px 40px -24px rgb(0 0 0 / .7); }
+.d-card h5 { margin: 0; font: 600 14px/1.3 var(--font-text); }
+.d-card__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.d-chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 500; background: #e7f4ec; color: #17673f; }
+.d-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.d-note__line { display: flex; align-items: baseline; gap: 6px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .07); }
+.d-note__line:first-of-type { border-top: 0; }
+.d-note__line b { font: 600 15px/1 var(--font-text); font-variant-numeric: tabular-nums; letter-spacing: -.01em; color: #16181a; }
+
+/* the map section: an app frame with its own toolbar and legend, filling the screen */
+.map-shell { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--p-surface); min-height: 0; }
+.map-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--p-surface) 80%, var(--p-bg)); }
+.map-tools__group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.map-tools__label { font: 500 12px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--p-muted); }
+.map-tools label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--p-ink); cursor: pointer; white-space: nowrap; }
+.map-tools input { accent-color: var(--p-accent); width: 15px; height: 15px; margin: 0; }
+#map { flex: 1 1 auto; height: auto; min-height: 340px; width: 100%; background: #eef1f4; }
+.map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--p-surface); font-size: 12px; color: var(--p-muted); }
+.map-legend__title { font: 500 12px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--p-ink); }
+.map-legend__item { display: inline-flex; align-items: center; gap: 6px; }
+.map-legend__sw { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.map-legend__dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.map-legend__dash { width: 18px; height: 0; border-top: 2px solid; display: inline-block; }
+@media (max-width: 639px) { .map-tools { gap: 8px 14px; padding: 10px 12px; } #map { min-height: 320px; } .map-legend { font-size: 11px; } }
+
+/* leaflet, dressed for the page */
+.leaflet-container { font-family: var(--font-text); background: #eef1f4; }
+.leaflet-bar a { background: #161c28; color: #e9edf3; border-bottom-color: #2a3140; }
+.leaflet-bar a:hover { background: #1f2735; color: #fff; }
+.leaflet-popup-content-wrapper { background: #12161f; color: #e9edf3; border-radius: 10px; box-shadow: 0 20px 40px -20px rgb(0 0 0 / .8); }
+.leaflet-popup-tip { background: #12161f; }
+.leaflet-popup-content { margin: 14px 16px; font-size: 13px; line-height: 1.45; }
+.leaflet-container a.leaflet-popup-close-button { color: #8891a1; }
+.pop__kec { margin: 0; font: 500 11px/1 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: #8891a1; }
+.pop__name { margin: 4px 0 10px; font: 500 17px/1.2 var(--font-display); letter-spacing: -.02em; }
+.pop dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; margin: 0; }
+.pop dt { color: #8891a1; }
+.pop dd { margin: 0; text-align: right; font-family: var(--font-mono); font-size: 12px; }
+.pop__foot { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid rgb(255 255 255 / .08); color: #8891a1; font-size: 11px; }
+
+/* findings and method */
+#temuan > .wrap { justify-content: flex-start; gap: 30px; }
+#temuan .section-head { margin-bottom: 0; }
+#temuan .grid { flex: 0 1 auto; }
+.stats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; }
+.stat { border-top: 1px solid var(--line); padding-top: 16px; padding-bottom: 20px; display: grid; gap: 6px; align-content: start; }
+.stat .t-stat { font-size: clamp(34px, 2.8vw, 39px); line-height: 1; }
+.stat p { margin: 0; }
+.method { row-gap: 34px; }
+.method__list { display: grid; gap: 26px; align-content: start; }
+.method__step { display: grid; gap: 7px; }
+.method__n { font: 500 12px/1 var(--font-mono); letter-spacing: .07em; color: var(--p-accent); }
+.method__step h3 { margin: 0; font-size: 17px; font-weight: 560; letter-spacing: -.012em; }
+.method__step p { margin: 0; color: color-mix(in oklab, var(--ink) 78%, transparent); max-width: 48ch; }
+.method__fig { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #0f141d; }
+.mf__chart { display: block; width: 100%; height: auto; margin: 10px 0 4px; }
+.mf__body { display: grid; padding: 4px 18px 14px; }
+.mf__row { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline; gap: 14px; padding: 13px 0; border-top: 1px solid rgb(255 255 255 / .07); }
+.mf__row:first-child { border-top: 0; }
+.mf__n { font: 560 25px/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.mf__t { display: grid; gap: 3px; font-size: 14px; }
+.mf__t em { font-style: normal; font-size: 12px; color: var(--p-muted); }
+.mf__out { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-top: 4px; padding: 12px 14px; border-radius: 9px; background: color-mix(in oklab, var(--p-accent) 13%, transparent); }
+.mf__out span:first-child { font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: #b7c3d2; }
+.mf__out b { font: 560 30px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.mf__out span:last-child { font-size: 12px; color: #b7c3d2; }
+
+/* the map: controls above the frame, legend inside it, one credit line on the tiles */
+.map-shell { position: relative; display: block; min-height: 280px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: #eef1f4; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; }
+#hero-map { background: transparent; }
+.hero__art .d-win__body { background: #eef1f4; }
+.map-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 0 0 12px; border: 0; background: none; }
+/* the basemap draws through a pseudo-element: the tile div is a ground, not a picture */
+.map-tile { background: none; }
+.map-tile::before { content: ""; display: block; width: 100%; height: 100%; background-image: var(--tile); background-size: 256px 256px; background-repeat: no-repeat; }
+.map-legend { position: absolute; left: 10px; bottom: 10px; z-index: 500; display: grid; grid-template-columns: auto auto; align-items: center; gap: 6px 16px; max-width: min(430px, calc(100% - 20px)); padding: 9px 12px; border-radius: 10px; background: #0b1017; color: #dbe3ec; font-size: 11px; }
+.map-legend__head { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 14px; font: 500 10px/1.3 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: #fff; }
+.map-legend__head span:last-child { font-weight: 400; letter-spacing: 0; text-transform: none; color: #93a0b3; }
+.map-legend__item { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.map-credit { position: absolute; right: 8px; bottom: 7px; z-index: 500; margin: 0; padding: 3px 7px; border-radius: 4px; background: #0b1017; color: #d3dbe6; font-size: 10px; }
+
+/* the secondary button stands off the night ground */
+html[data-buttons] .btn-row > .btn--secondary { background: #2a3648; border: 1px solid #4a5b73; color: #eef2f7; text-decoration: none; }
+html[data-buttons] .btn-row > .btn--secondary:hover { background: #34435a; border-color: #5f7592; }
+
+/* the bar's name shortens on a phone so the action and the menu button fit the line */
+.nav__short { display: none; }
+.footer__col h3 { margin: 0 0 10px; font-size: 15px; font-weight: 500; letter-spacing: -.01em; }
+.d-win__bar > span:last-child { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 767px) { .method { row-gap: 26px; } }
+@media (max-width: 639px) {
+  .nav__full { display: none; }
+  .nav__short { display: inline; }
+  .nav__logo { font-size: 17px; }
+  .nav:not(.is-open) .nav__actions .btn { height: 44px; padding-inline: 12px; font-size: 13px; }
+  .nav__toggle { width: 44px; height: 44px; }
+  .stat .t-stat { font-size: 27px; }
+  #peta .section-head { margin-bottom: 22px; }
+  .map-tools { display: grid; gap: 12px; padding: 0 0 12px; }
+  .map-tools__group { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+  .map-tools__label { flex-basis: 100%; margin-bottom: 2px; }
+  .map-tools label { min-height: 44px; flex-direction: row; justify-content: flex-start; gap: 8px; }
+  .map-shell { min-height: 300px; }
+  main > .hero { padding-top: calc(var(--nav) + 18px); }
+  .hero__art { --ly-cut: 0px; --ly-cut-room: 0px; }
+  .method { row-gap: 14px; }
+  .method__list { gap: 14px; }
+  .method__step { gap: 4px; }
+  .method__step h3 { font-size: 16px; }
+  .method__step p { display: none; }
+  .method__fig { margin-inline: 0; border-radius: 12px; border-inline: 1px solid var(--line); }
+  .method__fig .d-win__bar { padding-inline: 14px; border-bottom: 0; }
+  .method__fig .d-win__dots { display: none; }
+  .mf__body { padding: 2px 16px 10px; }
+  .mf__chart { max-height: 200px; }
+  .mf__out { padding: 6px 0; background: none; }
+  .map-legend { gap: 5px 12px; padding: 8px 10px; font-size: 10px; }
+  .map-credit { top: 8px; right: auto; left: 8px; bottom: auto; font-size: 9px; }
+  .leaflet-bar a, .leaflet-touch .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
+  .closing__cta.close--type > .btn--xl.btn--wide { padding-inline: var(--s-5); font-size: 17px; }
+}
+@media (max-width: 380px) { .nav:not(.is-open) .nav__actions { display: none; } }
+</style>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+</head>
+<body>
+<!-- type: software
+     deal: hero collage, nav nav-centre, footer footer-columns, close close-type, rhythm surface-pairs, buttons tonal, mark arc
+     moments: counter-rolls on #temuan
+     Palette blue-black-cornflower: a night ground and a sky-blue accent, the colours of a city read after dark. -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Lewati ke konten</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span><span class="nav__full">Peta Sekolah Surabaya</span><span class="nav__short">Peta Sekolah</span></a>
+    <nav class="nav__links" aria-label="Utama">
+      <a class="nav__link" href="#peta">Peta</a>
+      <a class="nav__link" href="#temuan">Temuan</a>
+      <a class="nav__link" href="#metode">Metode</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary btn--sm" href="#peta">Jelajahi peta</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Daya tampung sekolah negeri, diukur dari rumah.</h1>
+        <p class="hero__lead">Peta ini membandingkan kursi sekolah negeri dengan jumlah anak usia sekolah di setiap kelurahan Surabaya, lalu mengukur berapa luas wilayah yang benar-benar terjangkau jalan kaki.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#peta">Jelajahi peta</a><a class="btn btn--secondary" href="#metode">Baca metode</a></div>
+        <p class="hero__proof">346 sekolah negeri · 153 kelurahan · Dapodik 2026/2027</p>
+      </div>
+      <div class="hero__art span-6 start-7">
+        <div class="ly-piece ly-piece--main">
+          <div class="d-win">
+            <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Rasio daya tampung SMP</span></div>
+            <div class="d-win__body"><div id="hero-map" aria-label="Pratinjau peta rasio daya tampung SMP negeri di Surabaya"></div></div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note d-card" aria-hidden="true">
+          <div class="d-card__row"><h5>Kota Surabaya</h5><span class="d-chip">2026</span></div>
+          <div class="d-note__line"><b>35,9</b> kursi SMP per 100 anak 13–15</div>
+          <div class="d-note__line"><b>98</b> kelurahan tanpa SMP negeri</div>
+          <div class="d-note__line"><b>9,9%</b> median luas dalam 800 m</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="peta" aria-labelledby="peta-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="peta-h">Peta kesenjangan, per kelurahan.</h2>
+        <p class="muted">Pilih satu ukuran, lalu nyalakan lapisan yang ingin dibaca. Klik kelurahan atau sekolah untuk melihat angkanya.</p>
+      </div>
+      <div class="map-tools">
+        <div class="map-tools__group" role="radiogroup" aria-label="Ukuran peta">
+          <span class="map-tools__label">Ukuran</span>
+          <label><input type="radio" name="ukuran" value="rasio" checked> Rasio daya tampung SMP</label>
+          <label><input type="radio" name="ukuran" value="cakupan"> Cakupan 800 m</label>
+        </div>
+        <div class="map-tools__group">
+          <span class="map-tools__label">Lapisan</span>
+          <label><input type="checkbox" id="lyr-smp" checked> SMP negeri</label>
+          <label><input type="checkbox" id="lyr-sd"> SD negeri</label>
+          <label><input type="checkbox" id="lyr-iso800"> Isochrone 800 m</label>
+          <label><input type="checkbox" id="lyr-iso1600"> Isochrone 1.600 m</label>
+          <label><input type="checkbox" id="lyr-kec" checked> Batas kecamatan</label>
+        </div>
+      </div>
+      <div class="map-shell fill">
+        <div id="map" aria-label="Peta interaktif kesenjangan sekolah negeri Kota Surabaya"></div>
+        <div class="map-legend" id="legend" aria-live="polite"></div>
+        <p class="map-credit">Peta dasar © Esri, HERE, Garmin · Data: Dapodik, Dukcapil, OSM</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="temuan" aria-labelledby="temuan-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="temuan-h">Temuan: kesenjangan mengikuti <span class="muted">bentuk kota.</span></h2>
+      </div>
+      <div class="grid" style="align-items:start">
+        <div class="span-5">
+          <p>Rasio kota terlihat sedang: 35,9 kursi SMP negeri per 100 anak usia 13–15. Sebarannya tidak. Di separuh kelurahan, kurang dari sepersepuluh luas wilayah terjangkau jalan kaki ke SMP negeri terdekat; 98 kelurahan tidak memiliki satu pun SMP negeri.</p>
+        </div>
+        <div class="span-6 start-7 stats" data-moment="counter-rolls">
+          <div class="stat"><p class="t-stat">9,9%</p><p class="t-small muted">median luas kelurahan di dalam radius 800 m dari SMP negeri</p></div>
+          <div class="stat"><p class="t-stat">98</p><p class="t-small muted">kelurahan tanpa satu pun SMP negeri, dihuni 90.485 anak usia 13–15</p></div>
+          <div class="stat"><p class="t-stat">36</p><p class="t-small muted">kelurahan dengan kurang dari 1% luas wilayah terjangkau 800 m</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="metode" aria-labelledby="metode-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="metode-h">Metode: 346 titik, 153 kelurahan.</h2>
+        <p class="muted">Data resmi, jaringan jalan kaki, lalu irisan keduanya per kelurahan.</p>
+      </div>
+      <div class="grid method" style="align-items:start">
+        <div class="span-5 method__list">
+          <div class="method__step">
+            <span class="method__n">01</span>
+            <h3>346 sekolah negeri</h3>
+            <p>SD dan SMP negeri (Dapodik 2026/2027). Kapasitas dari Dinas Pendidikan, penduduk usia dari Dukcapil.</p>
+          </div>
+          <div class="method__step">
+            <span class="method__n">02</span>
+            <h3>91.769 ruas jalan kaki</h3>
+            <p>Jaringan pejalan kaki 10.773 km, dibersihkan topologinya, lalu dipotong isochrone 800 m dan 1.600 m.</p>
+          </div>
+          <div class="method__step">
+            <span class="method__n">03</span>
+            <h3>Radius 800 m, bukan aturan</h3>
+            <p>Skenario jalan kaki 10 dan 20 menit, bukan aturan SPMB. Madrasah dan swasta tidak dihitung.</p>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="d-win method__fig">
+            <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Kelurahan per cakupan 800 m</span></div>
+            <div class="mf__body">
+              <svg class="mf__chart" viewBox="0 0 320 160" role="img" aria-label="Grafik batang jumlah kelurahan per selang cakupan 800 meter: 25 kelurahan tanpa cakupan, 52 kelurahan 0 sampai 10 persen, 24 kelurahan 10 sampai 25 persen, 31 kelurahan 25 sampai 50 persen, dan 21 kelurahan di atas 50 persen.">
+                <title>Jumlah kelurahan per selang cakupan 800 m</title>
+                <line x1="6" y1="126" x2="314" y2="126" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+                <g font-family="DM Mono, monospace" text-anchor="middle">
+                  <g fill="#dbe3ec" font-size="10">
+                    <text x="44" y="18">25</text>
+                    <text x="102" y="18">52</text>
+                    <text x="160" y="18">24</text>
+                    <text x="218" y="18">31</text>
+                    <text x="276" y="18">21</text>
+                  </g>
+                  <rect x="21" y="86" width="46" height="40" rx="2" fill="#a9561b"/>
+                  <rect x="79" y="42" width="46" height="84" rx="2" fill="#d08a4e"/>
+                  <rect x="137" y="83" width="46" height="43" rx="2" fill="#e6c9a4"/>
+                  <rect x="195" y="76" width="46" height="50" rx="2" fill="#aec6dd"/>
+                  <rect x="253" y="94" width="46" height="32" rx="2" fill="#16436b"/>
+                  <g fill="#93a0b3" font-size="9">
+                    <text x="44" y="144">0%</text>
+                    <text x="102" y="144">0–10</text>
+                    <text x="160" y="144">10–25</text>
+                    <text x="218" y="144">25–50</text>
+                    <text x="276" y="144">&gt;50</text>
+                  </g>
+                </g>
+              </svg>
+              <div class="mf__out"><span>Rasio</span><b>35,9</b><span>kursi per 100 anak 13–15</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Baca laporan lengkapnya.</h2>
+        <p class="muted">Metode, validasi, peta cetak 300 dpi, dan seluruh kueri spasial.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="laporan.pdf">Unduh laporan (PDF)<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Peta Sekolah Surabaya</a>
+          <p class="footer__lede">Kesenjangan daya tampung dan aksesibilitas sekolah negeri, diukur dari jaringan pejalan kaki.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Proyek</h3><ul><li><a href="#peta">Peta</a></li><li><a href="#temuan">Temuan</a></li><li><a href="#metode">Metode</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Data</h3><ul><li><a href="laporan.pdf">Laporan (PDF)</a></li><li><a href="https://github.com/unknownrex/sig-surabaya-sekolah">Repositori</a></li><li><a href="data/ringkasan.json">Ringkasan JSON</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>UAS Sistem Informasi Geografis 2026 · Reyvan Andycka Farrel Alinskie (3125600025)</span>
+        <details class="credits"><summary>Sumber data dan peta dasar</summary><p>Dapodik Kemendikdasmen 2026/2027; Dinas Pendidikan, Dinas Kependudukan dan Pencatatan Sipil, serta batas wilayah via Satu Data Surabaya; jaringan jalan © OpenStreetMap contributors (ODbL); peta dasar © Esri, HERE, Garmin.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+<script type="module" src="assets/system.js"></script>
+</body>
+</html>

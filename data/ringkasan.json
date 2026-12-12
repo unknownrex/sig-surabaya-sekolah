@@ -1,0 +1,16 @@
+{
+  "sd_sekolah": 283,
+  "smp_sekolah": 63,
+  "sd_kursi": 121181,
+  "smp_kursi": 52573,
+  "median_pct_smp_800": 9.9,
+  "median_pct_smp_1600": 60.5,
+  "kelurahan_tanpa_smp": 98,
+  "anak_tanpa_smp": 90485,
+  "kelurahan_cakupan_kurang_1": 36,
+  "total_kelurahan": 153,
+  "anak_7_12": 277279,
+  "anak_13_15": 146510,
+  "rasio_kota_sd": 43.7,
+  "rasio_kota_smp": 35.9
+}
