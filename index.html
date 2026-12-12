@@ -147,6 +147,7 @@ html[data-buttons] .btn-row > .btn--secondary:hover { background: #34435a; borde
 .nav__short { display: none; }
 .footer__col h3 { margin: 0 0 10px; font-size: 15px; font-weight: 500; letter-spacing: -.01em; }
 .d-win__bar > span:last-child { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.closing__cta .cta-h { max-width: 20ch; margin: 0; }
 @media (max-width: 767px) { .method { row-gap: 26px; } }
 @media (max-width: 639px) {
   .nav__full { display: none; }
@@ -156,11 +157,12 @@ html[data-buttons] .btn-row > .btn--secondary:hover { background: #34435a; borde
   .nav__toggle { width: 44px; height: 44px; }
   .stat .t-stat { font-size: 27px; }
   #peta .section-head { margin-bottom: 22px; }
-  .map-tools { display: grid; gap: 12px; padding: 0 0 12px; }
-  .map-tools__group { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
-  .map-tools__label { flex-basis: 100%; margin-bottom: 2px; }
-  .map-tools label { min-height: 44px; flex-direction: row; justify-content: flex-start; gap: 8px; }
-  .map-shell { min-height: 300px; }
+  .map-tools { display: grid; gap: 14px; padding: 0 0 12px; }
+  .map-tools__group { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; align-items: stretch; }
+  .map-tools__label { grid-column: 1 / -1; margin-bottom: 2px; }
+  .map-tools label { display: flex; align-items: center; min-height: 44px; position: relative; gap: 0; padding-right: 26px; white-space: normal; line-height: 1.3; }
+  .map-tools label input { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+  #peta .map-shell { flex: 1 1 320px; min-height: 320px; }
   main > .hero { padding-top: calc(var(--nav) + 18px); }
   .hero__art { --ly-cut: 0px; --ly-cut-room: 0px; }
   .method { row-gap: 14px; }
@@ -169,7 +171,7 @@ html[data-buttons] .btn-row > .btn--secondary:hover { background: #34435a; borde
   .method__step h3 { font-size: 16px; }
   .method__step p { display: none; }
   .method__fig { margin-inline: 0; border-radius: 12px; border-inline: 1px solid var(--line); }
-  .method__fig .d-win__bar { padding-inline: 14px; border-bottom: 0; }
+  .method__fig .d-win__bar { padding-inline: 0; border-bottom: 0; }
   .method__fig .d-win__dots { display: none; }
   .mf__body { padding: 2px 16px 10px; }
   .mf__chart { max-height: 200px; }
@@ -346,7 +348,7 @@ html[data-buttons] .btn-row > .btn--secondary:hover { background: #34435a; borde
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Baca laporan lengkapnya.</h2>
+        <p class="t-h2 cta-h" id="close-h">Baca laporan lengkapnya.</p>
         <p class="muted">Metode, validasi, peta cetak 300 dpi, dan seluruh kueri spasial.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="laporan.pdf">Unduh laporan (PDF)<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
