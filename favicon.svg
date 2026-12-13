@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Peta Sekolah Surabaya">
-  <rect width="32" height="32" rx="7" fill="#0a0d14"/>
-  <path d="M7 23a9 9 0 0 1 18 0" fill="none" stroke="#5ab9fc" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="16" cy="10" r="3" fill="#5ab9fc"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Sekolah Dekat">
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7" fill="#F2F3EF" stroke="#15191C" stroke-opacity="0.14" stroke-width="1.5"/>
+  <g transform="translate(0.6 2.95) scale(1.167)">
+    <path d="M15.9 8.4 19.4 5.4 22.9 8.4" fill="none" stroke="#15191C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="3.9" cy="15.4" r="1.5" fill="#15191C"/>
+    <circle cx="12.2" cy="15.4" r="1.5" fill="#15191C"/>
+    <circle cx="19.4" cy="15.4" r="2.15" fill="#A9561B"/>
+  </g>
 </svg>

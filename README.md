@@ -1,18 +1,22 @@
-# Peta Sekolah Surabaya
+# Sekolah Dekat
 
-Web GIS aksesibilitas sekolah negeri di Kota Surabaya, disusun untuk Tugas UAS
-Sistem Informasi Geografis (NIM 3125600025).
+Peta akses sekolah negeri Surabaya, disusun untuk Tugas UAS Sistem Informasi
+Geografis (NIM 3125600025).
 
 **Peta daring:** <https://unknownrex.github.io/sig-surabaya-sekolah/>
 
-## Isi peta
+## Isi halaman
 
-- Rasio daya tampung SMP negeri per 100 anak usia 13-15 per kelurahan, dan
-  pilihan ukuran cakupan wilayah dalam radius 800 m.
-- Titik 63 SMP negeri dan 283 SD negeri (Dapodik, semester gasal 2026/2027).
-- Isochrone jaringan pejalan kaki 800 m dan 1.600 m untuk SMP negeri.
-- Batas kecamatan, topeng kota, dan legenda yang dapat dibaca di ponsel.
-- Klik kelurahan atau sekolah untuk melihat angka lengkapnya.
+- **Beranda** — satu kalimat temuan, satu peta kota, dan angka kunci.
+- **Peta** — peta interaktif Leaflet: rasio daya tampung SMP negeri per 100 anak
+  usia 13–15, cakupan wilayah 800 m, lapisan SMP/SD negeri, isochrone 800 m dan
+  1.600 m, serta batas kecamatan.
+- **Temuan** — 98 kelurahan tanpa SMP negeri, sebaran rasio, sebaran cakupan,
+  dan perbandingan cakupan 800 m dengan 1.600 m per kecamatan.
+- **Prioritas** — 10 kelurahan teratas menurut jumlah anak usia 13–15 yang
+  tinggal di kelurahan tanpa SMP negeri, dengan peta dan tabel.
+- **Metode** — alur data, histogram cakupan, peta jangkauan jalan kaki, dan
+  sumber data.
 
 ## Sumber data
 
@@ -30,10 +34,13 @@ Dikdasmen.
 
 ## Teknis
 
-- Leaflet 1.9 (CDN), HTML/CSS/JavaScript tanpa build step.
-- Data disajikan sebagai GeoJSON di `data/`.
-- Peta dasar dirender sebagai ubin statis di dalam panel peta agar tampilan
-  tetap ringan dan gelapnya menyatu dengan halaman.
+- Leaflet 1.9 (CDN), HTML/JavaScript, gaya dikompilasi dari Tailwind CSS v4 ke
+  `assets/tailwind.css`.
+- Data disajikan sebagai GeoJSON di `data/` dan dimuat langsung oleh `app.js`.
+- Grafik (sebaran rasio, cakupan, histogram, dumbbell, prioritas) digambar di
+  peramban dari satu berkas data yang sama.
+- Satu momen gerak (`counter-rolls`) dari kit taste-skill, dengan keadaan akhir
+  statis saat `prefers-reduced-motion` aktif.
 - Uji coba lokal: jalankan server statis di folder ini, lalu buka `index.html`.
 
 ```
