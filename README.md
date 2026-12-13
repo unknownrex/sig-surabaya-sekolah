@@ -1,22 +1,21 @@
 # Sekolah Dekat
 
-Peta akses sekolah negeri Surabaya, disusun untuk Tugas UAS Sistem Informasi
-Geografis (NIM 3125600025).
+Peta akses sekolah negeri Surabaya: daya tampung SMP dan jangkauan jalan kaki
+per kelurahan, disusun untuk Tugas UAS Sistem Informasi Geografis (NIM
+3125600025).
 
 **Peta daring:** <https://unknownrex.github.io/sig-surabaya-sekolah/>
 
 ## Isi halaman
 
-- **Beranda** — satu kalimat temuan, satu peta kota, dan angka kunci.
-- **Peta** — peta interaktif Leaflet: rasio daya tampung SMP negeri per 100 anak
-  usia 13–15, cakupan wilayah 800 m, lapisan SMP/SD negeri, isochrone 800 m dan
-  1.600 m, serta batas kecamatan.
-- **Temuan** — 98 kelurahan tanpa SMP negeri, sebaran rasio, sebaran cakupan,
-  dan perbandingan cakupan 800 m dengan 1.600 m per kecamatan.
-- **Prioritas** — 10 kelurahan teratas menurut jumlah anak usia 13–15 yang
-  tinggal di kelurahan tanpa SMP negeri, dengan peta dan tabel.
-- **Metode** — alur data, histogram cakupan, peta jangkauan jalan kaki, dan
-  sumber data.
+- **Peta.** Rasio daya tampung SMP negeri per 100 anak usia 13–15 dan cakupan
+  wilayah 800 m per kelurahan, dengan lapisan 63 SMP negeri, 283 SD negeri,
+  isochrone 800 m dan 1.600 m, serta batas kecamatan.
+- **Temuan.** Rasio kota 35,9 kursi per 100 anak; 98 kelurahan tanpa satu pun
+  SMP negeri, dihuni 90.485 anak usia 13–15.
+- **Prioritas.** Sepuluh kelurahan teratas menurut jumlah anak usia 13–15 di
+  kelurahan tanpa SMP negeri, dengan cakupan 800 m dan 1.600 m.
+- **Metode.** Sumber data, jaringan pejalan kaki, dan skenario 800 m.
 
 ## Sumber data
 
@@ -34,13 +33,13 @@ Dikdasmen.
 
 ## Teknis
 
-- Leaflet 1.9 (CDN), HTML/JavaScript, gaya dikompilasi dari Tailwind CSS v4 ke
-  `assets/tailwind.css`.
-- Data disajikan sebagai GeoJSON di `data/` dan dimuat langsung oleh `app.js`.
-- Grafik (sebaran rasio, cakupan, histogram, dumbbell, prioritas) digambar di
-  peramban dari satu berkas data yang sama.
-- Satu momen gerak (`counter-rolls`) dari kit taste-skill, dengan keadaan akhir
-  statis saat `prefers-reduced-motion` aktif.
+- Leaflet 1.9.4 (CDN) dan Tailwind CSS v4; gaya dikompilasi ke
+  `assets/tailwind.css` dan ikut disimpan, jadi halaman tidak memerlukan build
+  saat dibuka.
+- Data disajikan sebagai GeoJSON di `data/` dan dimuat langsung oleh `app.js`;
+  `data/ringkasan.json` menyimpan angka kunci yang dipakai teks halaman.
+- Peta Leaflet memakai ubin Esri World Light Gray Canvas, sedangkan batas kota,
+  topeng luar kota, dan garis kelurahan digambar sebagai vektor.
 - Uji coba lokal: jalankan server statis di folder ini, lalu buka `index.html`.
 
 ```
