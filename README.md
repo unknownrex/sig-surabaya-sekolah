@@ -1,8 +1,7 @@
 # Sekolah Dekat
 
 Peta akses sekolah negeri Surabaya: daya tampung SMP dan jangkauan jalan kaki
-per kelurahan, disusun untuk Tugas UAS Sistem Informasi Geografis (NIM
-3125600025).
+per kelurahan, disusun untuk Tugas UAS Sistem Informasi Geografis (NRP 3125600025).
 
 **Peta daring:** <https://unknownrex.github.io/sig-surabaya-sekolah/>
 

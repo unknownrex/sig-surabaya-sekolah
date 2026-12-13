@@ -287,16 +287,29 @@ function initMain(geo) {
 
   map.fitBounds(kelLayer.getBounds(), { padding: [14, 14] });
 
-  document.querySelectorAll('input[name="ukuran"]').forEach((input) => {
-    input.addEventListener("change", () => {
-      if (!input.checked) return;
-      measure = input.value;
-      kelLayer.setStyle(kelStyle);
-      kelLayer.eachLayer((layer) => {
-        const p = layer.feature.properties;
-        layer.setTooltipContent(`${p.kel} · ${MEASURES[measure].text(p[MEASURES[measure].field])}`);
-      });
-      drawLegend();
+  const measureButtons = [...document.querySelectorAll(".seg__btn[data-measure]")];
+  const setMeasure = (value) => {
+    measure = value;
+    measureButtons.forEach((btn) => {
+      btn.setAttribute("aria-checked", String(btn.dataset.measure === value));
+      btn.tabIndex = btn.dataset.measure === value ? 0 : -1;
+    });
+    kelLayer.setStyle(kelStyle);
+    kelLayer.eachLayer((layer) => {
+      const p = layer.feature.properties;
+      layer.setTooltipContent(`${p.kel} · ${MEASURES[measure].text(p[MEASURES[measure].field])}`);
+    });
+    drawLegend();
+  };
+  measureButtons.forEach((btn) => {
+    btn.addEventListener("click", () => setMeasure(btn.dataset.measure));
+    btn.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = measureButtons[(measureButtons.indexOf(btn) + step + measureButtons.length) % measureButtons.length];
+      next.focus();
+      setMeasure(next.dataset.measure);
     });
   });
 
