@@ -333,6 +333,67 @@ function initMain(geo) {
     });
   });
 
+  /* ---------------------------------------------------------------- layar penuh
+     The whole panel goes full screen, not just the canvas, so the measure
+     buttons and the layer chips stay reachable while the map is enlarged. */
+  const fsButton = document.querySelector("[data-fullscreen]");
+  if (fsButton) {
+    const panel = document.querySelector("#peta");
+    const fsLabel = fsButton.querySelector(".chip__text");
+    const request = panel.requestFullscreen || panel.webkitRequestFullscreen;
+    const leave = document.exitFullscreen || document.webkitExitFullscreen;
+
+    const paint = (on) => {
+      fsButton.setAttribute("aria-pressed", String(on));
+      fsLabel.textContent = on ? "Keluar" : "Layar penuh";
+      fsButton.setAttribute("aria-label", on ? "Keluar dari layar penuh" : "Tampilkan peta dalam layar penuh");
+    };
+    const settle = () => window.setTimeout(() => map.invalidateSize(), 200);
+
+    /* iOS Safari has no element fullscreen: a fixed overlay does the same job */
+    const fallback = (on) => {
+      panel.classList.toggle("is-full", on);
+      document.documentElement.classList.toggle("map-locked", on);
+      paint(on);
+      settle();
+      if (!on) fsButton.focus();
+    };
+
+    fsButton.addEventListener("click", () => {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (leave) leave.call(document);
+        return;
+      }
+      if (panel.classList.contains("is-full")) {
+        fallback(false);
+        return;
+      }
+      if (!request) {
+        fallback(true);
+        return;
+      }
+      try {
+        const started = request.call(panel);
+        if (started && typeof started.catch === "function") started.catch(() => fallback(true));
+      } catch {
+        fallback(true);
+      }
+    });
+
+    const sync = () => {
+      const on = document.fullscreenElement === panel || document.webkitFullscreenElement === panel;
+      paint(on);
+      settle();
+      if (!on) fsButton.focus();
+    };
+    ["fullscreenchange", "webkitfullscreenchange"].forEach((name) =>
+      document.addEventListener(name, sync)
+    );
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && panel.classList.contains("is-full")) fallback(false);
+    });
+  }
+
   return map;
 }
 
